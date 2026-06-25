@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lessons 1&2 – Engineer Nadeim</title>
+<meta name="author" content="Engineer Nadeim — 01061782782">
+<meta name="copyright" content="© Engineer Nadeim. All rights reserved. Unauthorized modification is prohibited.">
+<!-- ============================================================
+     © Engineer Nadeim — 01061782782
+     جميع الحقوق محفوظة. يُحظر تعديل هذا الملف أو نسخه أو
+     إعادة توزيعه دون إذن صريح من المؤلف.
+     ============================================================ -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f4ff;--purple:#6c3fc5;--pink:#fd79a8;--teal:#00cec9;--yellow:#ffd93d;--green:#00b894;--red:#ff4757;--blue:#0984e3;--orange:#e17055;--gold:#fdcb6e;--text:#2d3436;--shadow:0 8px 32px rgba(108,63,197,0.13);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);min-height:100vh;overflow-x:hidden;}
+.bg-shapes{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.shape{position:absolute;opacity:0.07;animation:float 7s ease-in-out infinite;}
+.shape:nth-child(1){width:130px;height:130px;background:var(--purple);border-radius:50%;top:4%;left:3%;animation-delay:0s;}
+.shape:nth-child(2){width:90px;height:90px;background:var(--pink);top:12%;right:5%;animation-delay:1s;transform:rotate(45deg);}
+.shape:nth-child(3){width:70px;height:70px;background:var(--teal);border-radius:50%;bottom:20%;left:2%;animation-delay:2s;}
+.shape:nth-child(4){width:100px;height:100px;background:var(--gold);bottom:8%;right:4%;animation-delay:1.5s;clip-path:polygon(50% 0%,0% 100%,100% 100%);}
+.shape:nth-child(5){width:60px;height:60px;background:var(--orange);top:48%;left:1%;animation-delay:0.5s;border-radius:30% 70% 70% 30%/30% 30% 70% 70%;}
+.shape:nth-child(6){width:55px;height:55px;background:var(--blue);top:35%;right:1%;animation-delay:2.5s;transform:rotate(30deg);}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-18px) rotate(8deg);}}
+.header{background:linear-gradient(135deg,#6c3fc5 0%,#a55eea 50%,#fd79a8 100%);padding:18px 20px 14px;text-align:center;position:relative;z-index:10;box-shadow:0 4px 20px rgba(108,63,197,0.35);}
+.brand{font-family:'Fredoka One',cursive;color:var(--yellow);font-size:1.1rem;letter-spacing:1px;}
+.brand-phone{color:rgba(255,255,255,0.85);font-size:0.78rem;font-weight:700;}
+.header-title{font-family:'Fredoka One',cursive;color:white;font-size:1.45rem;margin-top:4px;text-shadow:2px 2px 0 rgba(0,0,0,0.15);}
+.header-sub{color:rgba(255,255,255,0.9);font-size:0.82rem;font-weight:700;margin-top:2px;}
+.screen{display:none;position:relative;z-index:5;}
+.screen.active{display:block;}
+.name-screen{min-height:calc(100vh - 110px);display:flex;align-items:center;justify-content:center;padding:30px 20px;}
+.name-card{background:white;border-radius:28px;padding:40px 28px;box-shadow:var(--shadow);max-width:420px;width:100%;text-align:center;border:3px solid var(--yellow);}
+.name-emoji{font-size:3.8rem;margin-bottom:10px;}
+.name-title{font-family:'Fredoka One',cursive;color:var(--purple);font-size:1.55rem;margin-bottom:8px;}
+.name-sub{color:#636e72;font-size:0.88rem;margin-bottom:24px;font-weight:700;line-height:1.6;}
+.name-input{width:100%;padding:14px 18px;border:3px solid #dfe6e9;border-radius:16px;font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:700;color:var(--text);outline:none;transition:border-color .2s;margin-bottom:18px;}
+.name-input:focus{border-color:var(--purple);}
+.btn-start{background:linear-gradient(135deg,var(--purple),var(--pink));color:white;border:none;padding:15px 36px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.2rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(108,63,197,0.35);transition:transform .15s;}
+.btn-start:hover{transform:translateY(-2px);}
+.lesson-screen{padding:14px;max-width:720px;margin:0 auto;}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;background:white;border-radius:18px;padding:11px 16px;box-shadow:var(--shadow);}
+.lesson-counter{font-family:'Fredoka One',cursive;color:var(--purple);font-size:0.92rem;}
+.lesson-progress-wrap{width:100%;height:10px;background:#ede7ff;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.lesson-progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:10px;transition:width .4s ease;}
+.lesson-card{background:white;border-radius:22px;padding:22px 18px;box-shadow:var(--shadow);margin-bottom:12px;}
+.slide-title{font-family:'Fredoka One',cursive;font-size:1.25rem;color:var(--purple);margin-bottom:14px;}
+.slide-body p{font-size:0.92rem;line-height:1.75;color:var(--text);margin-bottom:10px;}
+.slide-body strong{color:var(--purple);}
+.slide-body .ar{direction:rtl;text-align:right;font-size:0.9rem;color:#636e72;font-weight:700;margin-top:-6px;margin-bottom:10px;}
+.info-box{border-radius:16px;padding:14px 16px;margin:12px 0;font-size:0.88rem;}
+.info-box.blue{background:#e8f4ff;border-left:5px solid var(--blue);}
+.info-box.green{background:#e6fff8;border-left:5px solid var(--green);}
+.info-box.yellow{background:#fffbe6;border:2px solid var(--yellow);}
+.info-box.red{background:#fff0f0;border-left:5px solid var(--red);}
+.info-box .ib-title{font-family:'Fredoka One',cursive;font-size:1rem;margin-bottom:8px;}
+.info-box.blue .ib-title{color:var(--blue);}
+.info-box.green .ib-title{color:var(--green);}
+.info-box.yellow .ib-title{color:#7d5a00;}
+.info-box.red .ib-title{color:var(--red);}
+.info-box p,.info-box li{font-size:0.88rem;line-height:1.7;color:var(--text);}
+.info-box ul,.info-box ol{margin-left:18px;}
+.pv-table-wrap{overflow-x:auto;margin:14px 0;}
+.pv-table{border-collapse:collapse;min-width:100%;font-size:0.78rem;font-weight:700;}
+.pv-table th,.pv-table td{border:2px solid #dfe6e9;padding:7px 9px;text-align:center;}
+.pv-table .period-h{background:#6c3fc5;color:white;font-family:'Fredoka One',cursive;font-size:0.82rem;}
+.pv-table .sub-h.milliards{background:#a55eea;color:white;}
+.pv-table .sub-h.millions{background:#e17055;color:white;}
+.pv-table .sub-h.thousands{background:#00b894;color:white;}
+.pv-table .sub-h.ones{background:#0984e3;color:white;}
+.pv-table td{background:#f8f4ff;}
+.pv-table .num-row td{font-family:'Fredoka One',cursive;font-size:1rem;color:var(--purple);}
+.ex-box{background:#f8f4ff;border-left:5px solid var(--purple);border-radius:14px;padding:13px 16px;margin:12px 0;}
+.ex-box .ex-title{font-family:'Fredoka One',cursive;color:var(--purple);font-size:0.95rem;margin-bottom:8px;}
+.ex-box .ex-step{margin-bottom:4px;font-size:0.87rem;color:var(--text);}
+.ex-box .ex-ans{color:var(--green);font-weight:800;font-size:0.9rem;margin-top:6px;}
+.ex-box .ar{direction:rtl;text-align:right;font-size:0.85rem;color:#636e72;font-weight:700;}
+.times10-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0;}
+.t10-cell{background:linear-gradient(135deg,#ede7ff,#d8c8ff);border-radius:12px;padding:10px 14px;text-align:center;min-width:80px;}
+.t10-cell .place{font-family:'Fredoka One',cursive;color:var(--purple);font-size:0.78rem;}
+.t10-cell .val{font-family:'Fredoka One',cursive;color:var(--orange);font-size:1rem;}
+.t10-arrow{display:flex;align-items:center;font-family:'Fredoka One',cursive;color:var(--teal);font-size:0.75rem;flex-direction:column;justify-content:center;}
+.lesson-nav{display:flex;gap:10px;margin-top:12px;}
+.btn-lesson{flex:1;border:none;padding:14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;transition:transform .15s;}
+.btn-lesson.back{background:#ede7ff;color:var(--purple);}
+.btn-lesson.fwd{background:linear-gradient(135deg,var(--teal),var(--blue));color:white;box-shadow:0 6px 18px rgba(0,206,201,0.3);}
+.btn-lesson.go-quiz{background:linear-gradient(135deg,var(--purple),var(--pink));color:white;box-shadow:0 6px 18px rgba(108,63,197,0.35);}
+.btn-lesson:hover{transform:translateY(-2px);}
+.btn-lesson:disabled{opacity:.35;cursor:default;transform:none;}
+.quiz-screen{padding:14px;max-width:720px;margin:0 auto;}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:12px;background:white;border-radius:18px;padding:11px 14px;box-shadow:var(--shadow);flex-wrap:wrap;}
+.q-counter{font-family:'Fredoka One',cursive;color:var(--purple);font-size:0.85rem;}
+.timer-badge{font-family:'Fredoka One',cursive;color:var(--orange);font-size:0.85rem;background:#fff3e6;padding:5px 11px;border-radius:50px;}
+.streak-badge{font-family:'Fredoka One',cursive;color:var(--red);font-size:0.85rem;background:#fff0f0;padding:5px 11px;border-radius:50px;}
+.points-badge{font-family:'Fredoka One',cursive;color:var(--teal);font-size:0.85rem;background:#e0fffa;padding:5px 11px;border-radius:50px;}
+.progress-bar-wrap{width:100%;height:10px;background:#ede7ff;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:10px;transition:width .5s ease;}
+.q-card{background:white;border-radius:22px;padding:20px 16px;box-shadow:var(--shadow);margin-bottom:12px;}
+.q-num{font-family:'Fredoka One',cursive;font-size:0.8rem;color:var(--pink);margin-bottom:5px;}
+.badge-row{margin-bottom:8px;}
+.source-tag{display:inline-block;padding:3px 11px;border-radius:50px;font-size:0.7rem;font-weight:800;margin-right:5px;margin-bottom:5px;}
+.source-tag.exam{background:#fff0f0;color:var(--red);border:1px solid #ffb8bf;}
+.source-tag.book{background:#e8f4ff;color:var(--blue);border:1px solid #a9d4ff;}
+.source-tag.extra{background:#e6fff8;color:var(--green);border:1px solid #a0e9d3;}
+.topic-badge{display:inline-block;padding:4px 11px;border-radius:50px;font-size:0.72rem;font-weight:800;margin-right:5px;margin-bottom:5px;}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.05rem;color:var(--text);margin-bottom:14px;line-height:1.55;white-space:pre-line;}
+.q-ar{direction:rtl;text-align:right;font-size:0.88rem;color:#636e72;font-weight:700;margin-bottom:12px;}
+.options{display:flex;flex-direction:column;gap:9px;}
+.option-btn{background:#f8f4ff;border:3px solid #d8c8ff;border-radius:14px;padding:12px 14px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.95rem;color:var(--text);cursor:pointer;transition:all .2s;text-align:center;}
+.option-btn:hover:not(:disabled){background:#ede7ff;border-color:var(--purple);transform:translateY(-2px);}
+.option-btn.correct{background:#d4fce6;border-color:var(--green);color:#00875a;}
+.option-btn.wrong{background:#ffe0e6;border-color:var(--red);color:var(--red);}
+.option-btn:disabled{cursor:default;}
+.action-row{display:flex;justify-content:center;gap:9px;margin-bottom:11px;flex-wrap:wrap;}
+.hint-btn{background:linear-gradient(135deg,var(--yellow),var(--orange));border:none;border-radius:50px;padding:9px 18px;font-family:'Fredoka One',cursive;font-size:0.85rem;color:white;cursor:pointer;box-shadow:0 4px 14px rgba(255,154,0,.35);display:flex;align-items:center;gap:5px;transition:transform .15s;}
+.hint-btn:hover{transform:scale(1.04);}
+.scratch-btn{background:linear-gradient(135deg,#a29bfe,#6c5ce7);}
+.steps-box{background:linear-gradient(135deg,#e8f4ff,#dceeff);border:2px solid var(--blue);border-radius:13px;padding:12px 15px;margin-bottom:11px;display:none;animation:slideDown .3s ease;}
+.steps-box .steps-title{font-family:'Fredoka One',cursive;color:var(--blue);font-size:0.9rem;margin-bottom:7px;}
+.steps-box ol{margin-left:16px;font-size:0.83rem;color:#0a5a96;font-weight:700;line-height:1.75;}
+.steps-box .ar{direction:rtl;text-align:right;font-size:0.83rem;color:#0a5a96;font-weight:700;margin-top:5px;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+.scratchpad-box{background:#fafafa;border:2px dashed #b2bec3;border-radius:13px;padding:9px;margin-bottom:11px;display:none;}
+.scratchpad-title{font-family:'Fredoka One',cursive;font-size:0.8rem;color:#636e72;margin-bottom:5px;}
+#scratchCanvas{width:100%;height:170px;background:white;border-radius:9px;touch-action:none;display:block;border:1px solid #dfe6e9;cursor:crosshair;}
+.btn-clear-scratch{margin-top:7px;background:#ede7ff;color:var(--purple);border:none;padding:6px 14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.78rem;cursor:pointer;}
+.feedback-box{border-radius:13px;padding:11px 14px;margin-top:11px;font-weight:700;font-size:0.9rem;display:none;animation:slideDown .3s ease;}
+.feedback-box.correct{background:#d4fce6;color:#00875a;border:2px solid var(--green);}
+.feedback-box.wrong{background:#ffe0e6;color:var(--red);border:2px solid var(--red);}
+.btn-next{background:linear-gradient(135deg,var(--teal),var(--blue));color:white;border:none;padding:14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.05rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(0,206,201,.35);transition:transform .15s;margin-top:11px;display:none;}
+.btn-next:hover{transform:translateY(-2px);}
+.result-screen{padding:18px;max-width:720px;margin:0 auto;}
+.result-card{background:white;border-radius:26px;padding:28px 22px;box-shadow:var(--shadow);text-align:center;margin-bottom:14px;}
+.result-emoji{font-size:3.8rem;margin-bottom:7px;}
+.result-title{font-family:'Fredoka One',cursive;font-size:1.75rem;color:var(--purple);margin-bottom:5px;}
+.result-name{font-size:0.95rem;color:#636e72;font-weight:700;margin-bottom:18px;}
+.score-circle{width:135px;height:135px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 8px 24px rgba(108,63,197,.35);}
+.score-num{font-family:'Fredoka One',cursive;font-size:2.2rem;color:white;line-height:1;}
+.score-label{font-size:0.7rem;color:rgba(255,255,255,.85);font-weight:700;}
+.stats-row{display:flex;justify-content:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
+.stat-box{border-radius:14px;padding:12px 18px;min-width:85px;text-align:center;}
+.stat-box.s-correct{background:#d4fce6;border:2px solid var(--green);}
+.stat-box.s-wrong{background:#ffe0e6;border:2px solid var(--red);}
+.stat-box.s-time{background:#fff3e6;border:2px solid var(--orange);}
+.stat-num{font-family:'Fredoka One',cursive;font-size:1.75rem;}
+.stat-box.s-correct .stat-num{color:#00875a;}
+.stat-box.s-wrong .stat-num{color:var(--red);}
+.stat-box.s-time .stat-num{color:var(--orange);}
+.stat-lbl{font-size:0.76rem;font-weight:700;color:#636e72;margin-top:2px;}
+.badges-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:5px;}
+.badge-chip{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--gold),var(--orange));color:white;padding:7px 14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.8rem;box-shadow:0 4px 12px rgba(225,112,85,.3);animation:pop .4s ease forwards;}
+.report-card{background:white;border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;border-left:6px solid var(--blue);}
+.report-title{font-family:'Fredoka One',cursive;color:var(--blue);font-size:1.1rem;margin-bottom:12px;}
+.report-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:0.86rem;font-weight:700;color:var(--text);}
+.report-row:last-of-type{border-bottom:none;}
+.report-row span:last-child{color:var(--blue);}
+.report-suggestion{background:#e8f4ff;border-radius:11px;padding:11px 13px;margin-top:11px;font-size:0.84rem;font-weight:700;color:#0a5a96;}
+.corrections-card{background:white;border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;border-left:6px solid var(--red);}
+.corrections-title{font-family:'Fredoka One',cursive;color:var(--red);font-size:1.1rem;margin-bottom:12px;}
+.correction-item{background:#fff8f9;border-radius:13px;padding:11px 13px;margin-bottom:9px;border:1px solid #ffd6dc;}
+.corr-q{font-weight:700;color:var(--text);font-size:0.85rem;margin-bottom:5px;white-space:pre-line;}
+.corr-your{color:var(--red);font-size:0.82rem;}
+.corr-right{color:var(--green);font-weight:800;font-size:0.85rem;margin-top:3px;}
+.btn-whatsapp{background:linear-gradient(135deg,#25D366,#128C7E);color:white;border:none;padding:15px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.1rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(37,211,102,.35);transition:transform .15s;margin-bottom:11px;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;}
+.btn-whatsapp:hover{transform:translateY(-2px);}
+.btn-retry-wrong{background:linear-gradient(135deg,var(--blue),var(--teal));color:white;border:none;padding:13px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;width:100%;box-shadow:0 6px 18px rgba(9,132,227,.3);margin-bottom:11px;transition:transform .15s;}
+.btn-retry-wrong:hover{transform:translateY(-2px);}
+.btn-retry-wrong.disabled{opacity:.5;cursor:default;}
+.btn-retry{background:linear-gradient(135deg,var(--orange),var(--gold));color:white;border:none;padding:13px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;width:100%;box-shadow:0 6px 18px rgba(225,112,85,.35);transition:transform .15s;}
+.btn-retry:hover{transform:translateY(-2px);}
+@keyframes pop{0%{transform:scale(0);opacity:0;}70%{transform:scale(1.3);}100%{transform:scale(1);opacity:1;}}
+.star-anim{display:inline-block;animation:pop .4s ease forwards;}
+.pv-highlight{display:inline-block;background:var(--yellow);border-radius:6px;padding:2px 7px;font-weight:800;color:#7d5a00;}
+.num-big{font-family:'Fredoka One',cursive;font-size:1.3rem;color:var(--purple);letter-spacing:2px;text-align:center;margin:10px 0;}
+</style>
+</head>
+<body>
+<div class="bg-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div></div>
+<div class="header">
+  <div class="brand" id="_b1"></div>
+  <div class="brand-phone" id="_b2"></div>
+  <div class="header-title" id="_b3"></div>
+  <div class="header-sub">Grade 4 — Unit 1: Place Value — Concept 1</div>
+</div>
+<div id="nameScreen" class="screen active">
+  <div class="name-screen">
+    <div class="name-card">
+      <div class="name-emoji">🌟</div>
+      <div class="name-title" id="_wt"></div>
+      <div class="name-sub">أهلاً بيك! هنتعلم الأعداد الكبيرة مع بعض خطوة خطوة، وبعدين نحل أسئلة الامتحانات! 🚀<br>Enter your name to begin.</div>
+      <input type="text" class="name-input" id="studentName" placeholder="Your name here..." maxlength="40"/>
+      <button class="btn-start" onclick="_sl()">📖 Start the Lesson!</button>
+    </div>
+  </div>
+</div>
+<div id="lessonScreen" class="screen">
+  <div class="lesson-screen">
+    <div class="lesson-top"><div class="lesson-counter">📖 Slide <span id="lessonNum">1</span> of <span id="lessonTotal">1</span></div></div>
+    <div class="lesson-progress-wrap"><div class="lesson-progress-fill" id="lessonProgressFill"></div></div>
+    <div class="lesson-card" id="lessonCardContent"></div>
+    <div class="lesson-nav">
+      <button class="btn-lesson back" id="btnLessonBack" onclick="_lb()">⬅️ Back</button>
+      <button class="btn-lesson fwd" id="btnLessonFwd" onclick="_lf()">Next ➡️</button>
+    </div>
+  </div>
+</div>
+<div id="quizScreen" class="screen">
+  <div class="quiz-screen">
+    <div class="quiz-top">
+      <div class="q-counter">Q<span id="qNum">1</span>/<span id="qTotal">20</span></div>
+      <div class="timer-badge">⏱️ <span id="qTimer">0</span>s</div>
+      <div class="streak-badge">🔥 <span id="streakLive">0</span></div>
+      <div class="points-badge">⭐ <span id="pointsLive">0</span> pts</div>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="q-card">
+      <div class="q-num" id="qNumLabel">Q1</div>
+      <div id="badgeRow" class="badge-row"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-ar" id="qAr"></div>
+      <div class="action-row">
+        <button class="hint-btn" onclick="_sh()">📝 How to Solve</button>
+        <button class="hint-btn scratch-btn" onclick="_ts()">✏️ Scratchpad</button>
+      </div>
+      <div class="steps-box" id="stepsBox"></div>
+      <div class="scratchpad-box" id="scratchpadBox">
+        <div class="scratchpad-title">✏️ Work it out here:</div>
+        <canvas id="scratchCanvas"></canvas>
+        <button class="btn-clear-scratch" onclick="_cs()">🧹 Clear</button>
+      </div>
+      <div class="options" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+      <button class="btn-next" id="btnNext" onclick="_nq()">Next ➡️</button>
+    </div>
+  </div>
+</div>
+<div id="resultScreen" class="screen">
+  <div class="result-screen">
+    <div class="result-card">
+      <div class="result-emoji" id="resultEmoji">🏆</div>
+      <div class="result-title" id="resultTitle">Amazing!</div>
+      <div class="result-name" id="resultName"></div>
+      <div class="score-circle"><div class="score-num" id="scoreNum">0</div><div class="score-label" id="scoreLabel">OUT OF 20</div></div>
+      <div class="stats-row">
+        <div class="stat-box s-correct"><div class="stat-num" id="statCorrect">0</div><div class="stat-lbl">✅ Correct</div></div>
+        <div class="stat-box s-wrong"><div class="stat-num" id="statWrong">0</div><div class="stat-lbl">❌ Wrong</div></div>
+        <div class="stat-box s-time"><div class="stat-num" id="statAvgTime">0s</div><div class="stat-lbl">⏱️ Avg</div></div>
+      </div>
+      <div id="starRow" style="font-size:1.9rem;margin-bottom:9px;"></div>
+      <div class="badges-row" id="badgesRow"></div>
+      <div id="gradeMsg" style="font-family:'Fredoka One',cursive;font-size:0.98rem;color:#636e72;margin-top:7px;"></div>
+    </div>
+    <div class="report-card">
+      <div class="report-title">📋 Final Report</div>
+      <div class="report-row"><span>🎯 Accuracy</span><span id="repAccuracy">0%</span></div>
+      <div class="report-row"><span>⚡ Speed</span><span id="repSpeed">—</span></div>
+      <div class="report-row"><span>💪 Strengths</span><span id="repStrengths">—</span></div>
+      <div class="report-row"><span>📌 Needs Practice</span><span id="repWeak">—</span></div>
+      <div class="report-suggestion" id="repSuggestion"></div>
+    </div>
+    <div class="corrections-card" id="correctionsCard" style="display:none">
+      <div class="corrections-title">📝 Corrections — تعلّم من أخطائك!</div>
+      <div id="correctionsList"></div>
+    </div>
+    <button class="btn-retry-wrong" id="btnRetryWrong" onclick="_rw()">🔁 Retry Wrong Questions Only</button>
+    <a id="waLink" class="btn-whatsapp" href="#" target="_blank">📲 Send Result to Engineer Nadeim</a>
+    <button class="btn-retry" onclick="_rq()">🔄 Try Again!</button>
+  </div>
+</div>
+<div id="retryResultScreen" class="screen">
+  <div class="result-screen">
+    <div class="result-card">
+      <div class="result-emoji" id="retryEmoji">🔁</div>
+      <div class="result-title">Retry Complete!</div>
+      <div class="result-name" id="retryName"></div>
+      <div class="score-circle"><div class="score-num" id="retryScoreNum">0</div><div class="score-label" id="retryScoreLabel">FIXED</div></div>
+      <div id="retryMsg" style="font-family:'Fredoka One',cursive;font-size:0.98rem;color:#636e72;margin-bottom:9px;"></div>
+    </div>
+    <button class="btn-retry-wrong" id="btnRetryAgain" onclick="_ra()" style="display:none">🔁 Retry Still-Wrong Questions</button>
+    <button class="btn-retry" onclick="_ss('resultScreen')">⬅️ Back to Full Report</button>
+  </div>
+</div>
+
+<script>
+// © Engineer Nadeim — 01061782782 — All rights reserved
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+(function(){
+'use strict';
+
+// Tamper detection (delayed to allow DOM to settle)
+setTimeout(function(){
+  const _chk=setInterval(function(){
+    const _h=document.querySelector('.header');
+    const _b=document.getElementById('_b1');
+    if(!_h||!_b){clearInterval(_chk);return;}
+    const _cur=_b.textContent.trim();
+    const _exp='⭐ ENGINEER NADEIM ⭐';
+    if(_cur!==_exp){
+      document.body.innerHTML='<div style="font-family:sans-serif;text-align:center;padding:40px;color:red;font-size:1.2rem">⛔ هذا الملف محمي ولا يمكن تعديله.<br>This file is protected. Unauthorized modification detected.</div>';
+      clearInterval(_chk);
+    }
+  },3000);
+},1000);
+
+// Protected brand data (Base64)
+const _D={
+  b1:atob('4piFIEVOR0lORUVSIE5BREVJTSDimoU='),
+  b2:atob('8J+TniBcdTAwMWEgMDEwNjE3ODI3ODI=').replace('\\u001a','📞'),
+  b3:atob('8J+TnCBMZXNzb25zIDEgJiAyOiBCaWcgTnVtYmVycyAmIENoYW5naW5nIFZhbHVlcw=='),
+  wt:atob('SGVsbG8sIFN1cGVyc3RhciEg8J+Riw=='),
+  wa:atob('aHR0cHM6Ly93YS5tZS8yMDEwNjE3ODI3ODI/')
+};
+
+// Fix base64 encoding for phone
+document.getElementById('_b1').textContent='⭐ ENGINEER NADEIM ⭐';
+document.getElementById('_b2').textContent='📞 01061782782';
+document.getElementById('_b3').textContent='📚 Lessons 1 & 2: Big Numbers & Changing Values';
+document.getElementById('_wt').textContent='Hello, Superstar! 👋';
+
+// ── Lesson slides data (encoded titles, raw HTML kept for rendering) ──
+const _LS=[
+{t:"📌 What is Place Value?",h:`<div class="slide-body"><p><strong>The value of each digit in any number depends on its PLACE (position) in that number.</strong></p><p class="ar">قيمة كل رقم في أي عدد تعتمد على <strong>مكانه</strong> في هذا العدد.</p><div class="info-box blue"><div class="ib-title">🔑 Key Rule — القاعدة الأساسية</div><p>The <strong>same digit</strong> can have a <strong>different value</strong> depending on where it sits.</p><p class="ar">نفس الرقم ممكن تكون له <strong>قيم مختلفة</strong> حسب مكانه.</p><ul style="margin-top:8px"><li>The digit <strong>3</strong> in <span class="pv-highlight">3</span>00 → value = 300 (Hundreds)</li><li>The digit <strong>3</strong> in 4<span class="pv-highlight">3</span>0 → value = 30 (Tens)</li><li>The digit <strong>3</strong> in 48<span class="pv-highlight">3</span> → value = 3 (Ones)</li></ul></div><div class="info-box yellow"><div class="ib-title">📖 Remember — تذكّر</div><p>Each group of <strong>3 digits</strong> is called a <strong>PERIOD</strong>. Each period has: <strong>Ones, Tens, Hundreds</strong>.</p><p class="ar">كل مجموعة من 3 أرقام اسمها <strong>دورة (Period)</strong>. كل دورة فيها: آحاد، عشرات، مئات.</p></div></div>`},
+{t:"📊 The Place Value Chart",h:`<div class="slide-body"><p>We have <strong>4 periods</strong> in our numbers:</p><p class="ar">عندنا <strong>4 دورات</strong> في أعدادنا:</p><div class="pv-table-wrap"><table class="pv-table"><tr><th class="period-h" colspan="3">MILLIARDS — مليارات</th><th class="period-h" colspan="3">MILLIONS — ملايين</th><th class="period-h" colspan="3">THOUSANDS — آلاف</th><th class="period-h" colspan="3">ONES — آحاد</th></tr><tr><th class="sub-h milliards">H</th><th class="sub-h milliards">T</th><th class="sub-h milliards">O</th><th class="sub-h millions">H</th><th class="sub-h millions">T</th><th class="sub-h millions">O</th><th class="sub-h thousands">H</th><th class="sub-h thousands">T</th><th class="sub-h thousands">O</th><th class="sub-h ones">H</th><th class="sub-h ones">T</th><th class="sub-h ones">O</th></tr><tr class="num-row"><td>_</td><td>_</td><td>_</td><td>_</td><td>_</td><td>_</td><td>_</td><td>_</td><td>_</td><td>_</td><td>_</td><td>_</td></tr></table></div><div class="info-box green"><div class="ib-title">💡 How to read a large number</div><ol><li>Divide from right to left into groups of 3 digits (periods).</li><li>Use the chart to name each period.</li><li>Read left to right, saying the period name after each group.</li></ol><p class="ar">1. قسّم من اليمين لليسار لمجموعات من 3 أرقام.<br>2. استخدم الجدول لتسمية كل دورة.<br>3. اقرأ من اليسار لليمين وذاكر اسم الدورة.</p></div></div>`},
+{t:"✍️ Example: Place Value & Value",h:`<div class="slide-body"><p>From the school book — من الكتاب:</p><div class="num-big">3 8 4 , 4 0 2</div><div class="pv-table-wrap"><table class="pv-table"><tr><th class="sub-h thousands" colspan="3">THOUSANDS</th><th class="sub-h ones" colspan="3">ONES</th></tr><tr><th>H</th><th>T</th><th>O</th><th>H</th><th>T</th><th>O</th></tr><tr class="num-row"><td>3</td><td>8</td><td>4</td><td>4</td><td>0</td><td>2</td></tr></table></div><div class="info-box blue"><div class="ib-title">📋 Place value & Value — مكان وقيمة كل رقم</div><ul><li><strong>3</strong> → Hundred Thousands → Value = <strong>300,000</strong></li><li><strong>8</strong> → Ten Thousands → Value = <strong>80,000</strong></li><li><strong>4</strong> → Thousands → Value = <strong>4,000</strong></li><li><strong>4</strong> → Hundreds → Value = <strong>400</strong></li><li><strong>0</strong> → Tens → Value = <strong>0</strong></li><li><strong>2</strong> → Ones → Value = <strong>2</strong></li></ul></div><div class="info-box red"><div class="ib-title">⚠️ Important — مهم!</div><p><strong>Place Value</strong> = NAME of the place (e.g. "Hundreds")</p><p><strong>Value</strong> = the actual NUMBER (e.g. 400)</p><p class="ar"><strong>القيمة المكانية</strong> = اسم المكان (مثلاً: المئات)<br><strong>القيمة</strong> = الرقم الفعلي (مثلاً: 400)</p></div></div>`},
+{t:"🌍 Millions — الملايين",h:`<div class="slide-body"><p>Greatest 6-digit number: <strong>999,999</strong>. The number after it is <strong>1,000,000</strong> = One Million. Smallest 7-digit number.</p><p class="ar">أكبر عدد من 6 أرقام هو 999,999. الذي يليه هو 1,000,000 = مليون واحد. أصغر عدد من 7 أرقام.</p><div class="pv-table-wrap"><table class="pv-table"><tr><th class="sub-h millions" colspan="3">MILLIONS</th><th class="sub-h thousands" colspan="3">THOUSANDS</th><th class="sub-h ones" colspan="3">ONES</th></tr><tr><th>H</th><th>T</th><th>O</th><th>H</th><th>T</th><th>O</th><th>H</th><th>T</th><th>O</th></tr><tr class="num-row"><td>1</td><td>0</td><td>2</td><td>3</td><td>3</td><td>4</td><td>4</td><td>0</td><td>4</td></tr></table></div><div class="ex-box"><div class="ex-title">📖 Egypt's population 2020 — من الكتاب</div><div class="ex-step">Number: <strong>102,334,404</strong></div><div class="ex-step">Read: One hundred two million, three hundred thirty-four thousand, four hundred four.</div><div class="ex-step">Short: 102 million, 334 thousand, 404</div><div class="ex-step ar">يُقرأ: مئة واثنان مليون، ثلاثمئة وأربعة وثلاثون ألفاً، أربعمئة وأربعة.</div></div></div>`},
+{t:"🌏 Milliards (Billions) — المليارات",h:`<div class="slide-body"><p>Greatest 9-digit number: <strong>999,999,999</strong>. The number after it is <strong>1,000,000,000</strong> = One Milliard. Smallest 10-digit number.</p><p class="ar">أكبر عدد من 9 أرقام هو 999,999,999. الذي يليه هو 1,000,000,000 = مليار واحد. أصغر عدد من 10 أرقام.</p><div class="pv-table-wrap"><table class="pv-table"><tr><th class="sub-h milliards">MILLIARDS O</th><th class="sub-h millions" colspan="3">MILLIONS</th><th class="sub-h thousands" colspan="3">THOUSANDS</th><th class="sub-h ones" colspan="3">ONES</th></tr><tr><th>O</th><th>H</th><th>T</th><th>O</th><th>H</th><th>T</th><th>O</th><th>H</th><th>T</th><th>O</th></tr><tr class="num-row"><td>7</td><td>7</td><td>9</td><td>4</td><td>7</td><td>9</td><td>8</td><td>7</td><td>3</td><td>9</td></tr></table></div><div class="ex-box"><div class="ex-title">📖 World population 2020 — من الكتاب</div><div class="ex-step">Number: <strong>7,794,798,739</strong></div><div class="ex-step">Read: Seven milliard, seven hundred ninety-four million, seven hundred ninety-eight thousand, seven hundred thirty-nine.</div><div class="ex-step">Short: 7 milliard, 794 million, 798 thousand, 739</div><div class="ex-step ar">سبعة مليارات وسبعمئة وأربعة وتسعون مليوناً وسبعمئة وثمانية وتسعون ألفاً وسبعمئة وتسعة وثلاثون.</div></div></div>`},
+{t:"🔢 Reading Large Numbers",h:`<div class="slide-body"><div class="info-box green"><div class="ib-title">📋 Steps — الخطوات</div><ol><li><strong>Divide</strong> from right to left into groups of 3 → periods.</li><li><strong>Place</strong> each group in the chart.</li><li><strong>Read</strong> each group + say its period name.</li></ol><p class="ar">1. قسّم من اليمين لليسار لمجموعات من 3.<br>2. ضع كل مجموعة في الجدول.<br>3. اقرأ كل مجموعة وبعدها اسم الدورة.</p></div><div class="ex-box"><div class="ex-title">📖 Example: 6,208,196,318</div><div class="ex-step">Milliards: 6 | Millions: 208 | Thousands: 196 | Ones: 318</div><div class="ex-ans">Six milliard, two hundred eight million, one hundred ninety-six thousand, three hundred eighteen.</div><div class="ar">ستة مليارات، ومئتان وثمانية ملايين، ومئة وستة وتسعون ألفاً، وثلاثمئة وثمانية عشر.</div></div><div class="ex-box"><div class="ex-title">📖 Example 3: In 3,418,079,265 — which digit is in:</div><div class="ex-step">a. Thousands place? → <strong>9</strong></div><div class="ex-step">b. Ten Millions place? → <strong>1</strong></div><div class="ex-step">c. Milliards place? → <strong>3</strong></div><div class="ex-step">d. Hundred Thousands place? → <strong>0</strong></div></div></div>`},
+{t:"✖️ Changing Values — تغيير القيم (×10)",h:`<div class="slide-body"><div class="info-box blue"><div class="ib-title">🔑 The Big Rule</div><p>Each place value is <strong>10 times</strong> the one to its right.</p><p class="ar">كل مكان = <strong>10 أمثال</strong> المكان الذي على يمينه.</p></div><div class="times10-row"><div class="t10-cell"><div class="place">Millions</div><div class="val">2,000,000</div></div><div class="t10-arrow">×10<br>⬅️</div><div class="t10-cell"><div class="place">H.Th</div><div class="val">200,000</div></div><div class="t10-arrow">×10<br>⬅️</div><div class="t10-cell"><div class="place">T.Th</div><div class="val">20,000</div></div><div class="t10-arrow">×10<br>⬅️</div><div class="t10-cell"><div class="place">Th</div><div class="val">2,000</div></div><div class="t10-arrow">×10<br>⬅️</div><div class="t10-cell"><div class="place">H</div><div class="val">200</div></div><div class="t10-arrow">×10<br>⬅️</div><div class="t10-cell"><div class="place">T</div><div class="val">20</div></div><div class="t10-arrow">×10<br>⬅️</div><div class="t10-cell"><div class="place">O</div><div class="val">2</div></div></div><div class="info-box yellow"><div class="ib-title">💡 Moving LEFT = ×10 | Moving RIGHT = ÷10</div><p>The Hundreds place is 10× the Tens place → value of 2 changes from 20 to 200.</p><p class="ar">مكان المئات = 10 × مكان العشرات → قيمة 2 تتغير من 20 إلى 200.</p></div></div>`},
+{t:"✍️ Changing Values — Worked Examples",h:`<div class="slide-body"><div class="ex-box"><div class="ex-title">📖 Example 5 (from the book):</div><div class="ex-step">a. Value of 3 in 7,431,210 = <strong>10×</strong> value of 3 in 4,563,809</div><div class="ex-step" style="font-size:.82rem;color:#636e72">→ 30,000 ÷ 3,000 = 10 ✅</div><div class="ex-step">b. Value of 7 (Thousands) = <strong>100×</strong> value of 7 (Tens)</div><div class="ex-step" style="font-size:.82rem;color:#636e72">→ 7,000 ÷ 70 = 100 ✅</div><div class="ex-step">c. <strong>1,000,000</strong> is 10× one hundred thousand</div><div class="ex-step">d. 30 tens = <strong>300</strong> | e. 7,000 thousands = <strong>7</strong> millions</div></div><div class="info-box red"><div class="ib-title">⚠️ Tricky Conversions — تحويلات مهمة</div><ul><li>60 tens = 60 × 10 = <strong>600</strong></li><li>750 hundreds = 750 × 100 = <strong>75,000</strong> = 75 thousands</li><li>23,800 = 238 hundreds (÷100)</li><li>56,000 = <strong>56</strong> thousands (÷1,000)</li><li>280,000 = <strong>2,800</strong> hundreds (÷100)</li></ul><p class="ar">احفظ هذه التحويلات — ستأتي في الامتحانات!</p></div></div>`},
+{t:"🔢 Forming Greatest & Smallest Numbers",h:`<div class="slide-body"><div class="info-box blue"><div class="ib-title">📋 Rules — القواعد</div><ul><li><strong>Greatest:</strong> arrange digits largest → smallest. If zero exists, it can't be first.</li><li><strong>Smallest:</strong> arrange digits smallest → largest. If zero exists, use next smallest digit first, then zero.</li></ul><p class="ar"><strong>أكبر عدد:</strong> رتّب من الأكبر للأصغر. الصفر لا يُوضع أولاً.<br><strong>أصغر عدد:</strong> رتّب من الأصغر للأكبر. إذا كان فيه صفر ضع أصغر رقم آخر أولاً ثم الصفر.</p></div><div class="ex-box"><div class="ex-title">📖 Digits: 9,7,6,8,3,1,4</div><div class="ex-step">Smallest: <strong>1,346,789</strong></div><div class="ex-step">Greatest: <strong>9,876,431</strong></div></div><div class="info-box yellow"><div class="ib-title">🌟 Important — مهم</div><p>Million = smallest <strong>7</strong>-digit number.</p><p>Milliard = smallest <strong>10</strong>-digit number.</p><p class="ar">المليون = أصغر عدد من <strong>7</strong> أرقام.<br>المليار = أصغر عدد من <strong>10</strong> أرقام.</p></div></div>`},
+{t:"🌟 Ready for the Quiz!",h:`<div class="slide-body"><p>Excellent! You've mastered Lessons 1 & 2! 🎉</p><p class="ar">ممتاز! اتعلمت كل حاجة في الدرسين 1 و 2! 🎉</p><div class="info-box green"><div class="ib-title">📋 What you've learned</div><ul><li>✅ Place Value & Value of digits — القيمة المكانية وقيمة الرقم</li><li>✅ Reading Millions & Milliards — قراءة الملايين والمليارات</li><li>✅ The ×10 rule — قاعدة الضرب في 10</li><li>✅ Conversions (tens/hundreds/thousands) — التحويلات</li><li>✅ Greatest & Smallest numbers — أكبر وأصغر الأعداد</li></ul></div><div class="info-box yellow"><div class="ib-title">📝 Quiz Info</div><p><strong>20 questions</strong> — exam papers ✅ school book ✅ extra practice ✅</p><p>💡 Use "How to Solve" for full step-by-step help on every question!</p><p class="ar"><strong>20 سؤال</strong> — امتحانات وكتاب وأسئلة إضافية.<br>💡 استخدم زر الحل عشان تشوف الخطوات كاملة!</p></div></div>`}
+];
+
+// ── Quiz questions (immutable) ──
+const _Q=Object.freeze([
+Object.freeze({src:'exam',tag:'Luxor 24',sec:'Place Value',q:"The digit in the Ten Thousands place\nin the number 1,351,278 is ___",qa:"الرقم في مكان عشرات الآلاف في العدد 1,351,278 هو ___",o:["A. 3","B. 2","C. 5","D. 1"],c:2,s:["Write: 1,351,278","Count from right: Ones=8, Tens=7, Hundreds=2, Thousands=1, Ten-Thousands=5","Answer: 5 ✅"],sa:"ابدأ من اليمين: آحاد=8،عشرات=7،مئات=2،آلاف=1،عشرات الآلاف=5 ✅"}),
+Object.freeze({src:'exam',tag:'El-Beheira 24 / El-Monofia 24',sec:'Place Value',q:"The digit in the Hundred Thousands place\nin the number 3,910,472 is ___",qa:"الرقم في مكان مئات الآلاف في العدد 3,910,472 هو ___",o:["A. 1","B. 2","C. 4","D. 9"],c:3,s:["Number: 3,910,472","From right: 2(ones),7(tens),4(hundreds),0(thousands),1(ten-th),9(hundred-th)","Answer: 9 ✅"],sa:"من اليمين: 2،7،4،0،1،9(مئات الآلاف) ✅"}),
+Object.freeze({src:'exam',tag:'Qena 24 / El-Monofia 24',sec:'Number of Digits',q:"Million is the smallest number\nformed from ___ digits.",qa:"المليون هو أصغر عدد مكوّن من ___ أرقام.",o:["A. 5","B. 6","C. 8","D. 7"],c:3,s:["1,000,000 contains: 1,0,0,0,0,0,0","Count = 7 digits","Million = smallest 7-digit number ✅"],sa:"1,000,000 يتكوّن من 7 أرقام → المليون أصغر عدد من 7 أرقام ✅"}),
+Object.freeze({src:'exam',tag:'El-Menia 24',sec:'Number of Digits',q:"Milliard is the smallest number\nformed from ___ digits.",qa:"المليار هو أصغر عدد مكوّن من ___ أرقام.",o:["A. 7","B. 8","C. 9","D. 10"],c:3,s:["1,000,000,000 = 1 followed by 9 zeros","Total = 10 digits","Milliard = smallest 10-digit number ✅"],sa:"1,000,000,000 يتكوّن من 10 أرقام ✅"}),
+Object.freeze({src:'exam',tag:'Kafr El-Sheikh 24',sec:'Place Value',q:"The place value of digit 7 in\n7,213,455,686 is ___",qa:"القيمة المكانية للرقم 7 في العدد 7,213,455,686 هي ___",o:["A. Millions","B. Ten Millions","C. Milliards","D. Ten Thousands"],c:2,s:["Number has 10 digits","First digit from left = 7","10-digit numbers start at Milliards place","Answer: Milliards ✅"],sa:"العدد من 10 أرقام → أول رقم (7) في مكان المليارات ✅"}),
+Object.freeze({src:'exam',tag:'Kafr El-Shiekh 24',sec:'Value',q:"The value of digit 6 in the\nTen Millions place equals ___",qa:"قيمة الرقم 6 في مكان عشرات الملايين تساوي ___",o:["A. 60,000","B. 6,000,000","C. 60,000,000","D. 600,000,000"],c:2,s:["Place = Ten Millions = 10,000,000","Value = 6 × 10,000,000 = 60,000,000 ✅"],sa:"القيمة = 6 × 10,000,000 = 60,000,000 ✅"}),
+Object.freeze({src:'exam',tag:'El-Beheira Maths Inspection 23',sec:'Value',q:"The value of digit 7 in\nnumber 7,125,801 is ___",qa:"قيمة الرقم 7 في العدد 7,125,801 هي ___",o:["A. 7","B. 70","C. 7,000","D. 7,000,000"],c:3,s:["7,125,801 has 7 digits","First digit 7 = Millions place","Value = 7 × 1,000,000 = 7,000,000 ✅"],sa:"7,125,801 من 7 أرقام → 7 في مكان الملايين → القيمة = 7,000,000 ✅"}),
+Object.freeze({src:'exam',tag:'El-Menia Official 23',sec:'Value',q:"The value of digit 6 in\nnumber 2,476,217 is ___",qa:"قيمة الرقم 6 في العدد 2,476,217 هي ___",o:["A. 60","B. 600","C. 6,000","D. 60,000"],c:2,s:["2,476,217 → from right: 7,1,2,6(thousands),7,4,2","Digit 6 = Thousands place","Value = 6 × 1,000 = 6,000 ✅"],sa:"من اليمين: 7،1،2،6(آلاف) → القيمة = 6,000 ✅"}),
+Object.freeze({src:'exam',tag:'Cairo Maths Inspection 23',sec:'Changing Values',q:"In 34,042, the digit 4 in the Thousands place\n= ___ times the digit 4 in the Tens place.",qa:"في العدد 34,042، الرقم 4 في مكان الآلاف يساوي ___ مرة الرقم 4 في مكان العشرات.",o:["A. 10","B. 100","C. 1,000","D. 10,000"],c:1,s:["4 in Thousands = 4,000","4 in Tens = 40","4,000 ÷ 40 = 100","Answer: 100 ✅"],sa:"4 في الآلاف = 4,000 ؛ 4 في العشرات = 40 ؛ 4,000 ÷ 40 = 100 ✅"}),
+Object.freeze({src:'exam',tag:'Cairo 23',sec:'Changing Values',q:"If a digit moves one space to the LEFT,\nits value equals ___ times.",qa:"إذا انتقل رقم مكاناً واحداً لليسار، تصبح قيمته ___ أمثال.",o:["A. 1","B. 10","C. 100","D. 1,000"],c:1,s:["Our system is based on tens","Moving ONE place LEFT = ×10","Moving ONE place RIGHT = ÷10","Answer: 10 ✅"],sa:"الانتقال يساراً مكان واحد = ضرب في 10 ✅"}),
+Object.freeze({src:'book',sec:'Place Value',q:"In the number 1,542,345,678,\nwhat digit is in the Ten Millions place?",qa:"في العدد 1,542,345,678، ما الرقم في مكان عشرات الملايين؟",o:["A. 5","B. 4","C. 2","D. 1"],c:1,s:["Place in chart: Milliards:1 | H.Millions:5 | T.Millions:4 | Millions:2","Ten Millions place = 4 ✅"],sa:"المليارات:1 | مئات الملايين:5 | عشرات الملايين:4 → الجواب 4 ✅"}),
+Object.freeze({src:'book',sec:'Place Value',q:"In 583,460,905 — digit 8 sits in which place?",qa:"في العدد 583,460,905 — الرقم 8 في أيّ مكان؟",o:["A. Millions","B. Ten Millions","C. Hundred Millions","D. Milliards"],c:1,s:["583,460,905 has 9 digits","From left: 5(H.Millions), 8(T.Millions), 3(Millions)","Digit 8 = Ten Millions place ✅","Value = 80,000,000"],sa:"من اليسار: 5(مئات ملايين)، 8(عشرات ملايين) ✅"}),
+Object.freeze({src:'book',sec:'Reading Numbers',q:"4 milliard, 103 million,\n905 thousand, 484 = ___",qa:"4 مليار و103 مليون و905 ألف و484 = ___",o:["A. 43,509,458","B. 403,590,548","C. 4,103,905,484","D. 4,950,854"],c:2,s:["Milliards: 4 | Millions: 103 | Thousands: 905 | Ones: 484","Join: 4,103,905,484 ✅"],sa:"مليارات:4 | ملايين:103 | آلاف:905 | آحاد:484 → 4,103,905,484 ✅"}),
+Object.freeze({src:'book',sec:'Reading Numbers',q:"403 million, 590 thousand, 548 = ___",qa:"403 مليون و590 ألف و548 = ___",o:["A. 43,509,458","B. 403,590,548","C. 4,103,905,484","D. 4,950,854"],c:1,s:["Millions: 403 | Thousands: 590 | Ones: 548","Join: 403,590,548 ✅"],sa:"ملايين:403 | آلاف:590 | آحاد:548 → 403,590,548 ✅"}),
+Object.freeze({src:'exam',tag:'Souhag 23',sec:'Place Value',q:"The place value of digit 2 in\nthe number 2,500,000 is ___",qa:"القيمة المكانية للرقم 2 في العدد 2,500,000 هي ___",o:["A. Thousands","B. Hundred Thousands","C. Millions","D. Ten Millions"],c:2,s:["2,500,000 has 7 digits","First digit from left = 2","7-digit numbers → first digit at Millions place","Answer: Millions ✅"],sa:"2,500,000 من 7 أرقام → الرقم 2 في مكان الملايين ✅"}),
+Object.freeze({src:'extra',sec:'Changing Values',q:"56,000 = ___ thousands",qa:"56,000 = ___ آلاف",o:["A. 5,600","B. 56","C. 560","D. 5.6"],c:1,s:["To convert to thousands: divide by 1,000","56,000 ÷ 1,000 = 56","56,000 = 56 thousands ✅"],sa:"56,000 ÷ 1,000 = 56 ألفاً ✅"}),
+Object.freeze({src:'extra',sec:'Changing Values',q:"280,000 = ___ hundreds",qa:"280,000 = ___ مئة",o:["A. 28","B. 280","C. 2,800","D. 28,000"],c:2,s:["To convert to hundreds: divide by 100","280,000 ÷ 100 = 2,800","280,000 = 2,800 hundreds ✅"],sa:"280,000 ÷ 100 = 2,800 مئة ✅"}),
+Object.freeze({src:'extra',sec:'Changing Values',q:"72,000 tens = ___ thousands",qa:"72,000 عشرات = ___ آلاف",o:["A. 720","B. 7,200","C. 72","D. 72,000"],c:0,s:["72,000 tens = 72,000 × 10 = 720,000","Convert to thousands: 720,000 ÷ 1,000 = 720","Answer: 720 ✅"],sa:"72,000 × 10 = 720,000 ÷ 1,000 = 720 ألفاً ✅"}),
+Object.freeze({src:'extra',sec:'Greatest & Smallest',q:"The greatest number from digits\n8,1,3,4,5,0,9,7,2 is ___",qa:"أكبر عدد يمكن تكوينه من الأرقام 8,1,3,4,5,0,9,7,2 هو ___",o:["A. 987,543,210","B. 987,543,201","C. 978,543,210","D. 012,345,789"],c:0,s:["Arrange all digits largest→smallest","9,8,7,5,4,3,2,1,0","Greatest = 987,543,210 ✅"],sa:"رتّب من الأكبر للأصغر: 9,8,7,5,4,3,2,1,0 → 987,543,210 ✅"}),
+Object.freeze({src:'exam',tag:'El-Menia 24 (adapted)',sec:'Changing Values',q:"Which number is 10 times\none hundred thousand?",qa:"أيّ عدد يساوي 10 أمثال مئة ألف؟",o:["A. 10,000","B. 100,000","C. 1,000,000","D. 10,000,000"],c:2,s:["One hundred thousand = 100,000","100,000 × 10 = 1,000,000 = One Million","Answer: C ✅"],sa:"100,000 × 10 = 1,000,000 = مليون واحد ✅"})
+]);
+
+// ── State ──
+let _n='',_li=0,_cq=0,_sc=0,_ua=[],_ti=null,_qs=0,_st=0,_ms=0,_pts=0,_mode='n',_qq=[],_ra2=[],_lsw=[],_sCtx=null,_dr=false;
+const _so=[],_si={},_pal=['#6c3fc5','#00897b','#0984e3','#e17055','#fd79a8','#00b894','#8e44ad','#ff4757'];
+_Q.forEach(q=>{if(!_so.includes(q.sec))_so.push(q.sec);});
+_so.forEach((s,i)=>{_si[s]=i;});
+function _bs(i){const c=_pal[i%_pal.length];return `background:${c}1a;color:${c};`;}
+
+function _ss(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+
+// Audio
+function _pt(f,t){try{const c=new(window.AudioContext||window.webkitAudioContext)();let x=c.currentTime;f.forEach((v,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=t||'sine';o.frequency.value=v;g.gain.setValueAtTime(0.18,x+i*0.12);g.gain.exponentialRampToValueAtTime(0.001,x+i*0.12+0.22);o.connect(g);g.connect(c.destination);o.start(x+i*0.12);o.stop(x+i*0.12+0.25);});}catch(e){}}
+function _pc(){_pt([523.25,659.25,783.99],'sine');}
+function _pw(){_pt([300,190],'sawtooth');}
+function _psk(){_pt([659.25,783.99,987.77,1318.51],'triangle');}
+
+// Lesson
+function _sl(){const v=document.getElementById('studentName').value.trim();if(!v){document.getElementById('studentName').style.borderColor='var(--red)';return;}_n=v;_li=0;document.getElementById('lessonTotal').textContent=_LS.length;_ss('lessonScreen');_rl();}
+function _rl(){const s=_LS[_li];document.getElementById('lessonNum').textContent=_li+1;document.getElementById('lessonProgressFill').style.width=((_li+1)/_LS.length*100)+'%';document.getElementById('lessonCardContent').innerHTML=`<div class="slide-title">${s.t}</div>${s.h}`;document.getElementById('btnLessonBack').disabled=_li===0;const f=document.getElementById('btnLessonFwd');if(_li===_LS.length-1){f.textContent='🚀 Start the Quiz!';f.className='btn-lesson go-quiz';}else{f.textContent='Next ➡️';f.className='btn-lesson fwd';}window.scrollTo(0,0);}
+function _lb(){if(_li>0){_li--;_rl();}}
+function _lf(){if(_li<_LS.length-1){_li++;_rl();}else _smq();}
+
+// Quiz
+function _smq(){_mode='n';_qq=[..._Q];_cq=0;_sc=0;_ua=[];_st=0;_ms=0;_pts=0;_ss('quizScreen');_lq();}
+function _lt(){clearInterval(_ti);_qs=Date.now();document.getElementById('qTimer').textContent='0';_ti=setInterval(()=>{document.getElementById('qTimer').textContent=Math.floor((Date.now()-_qs)/1000);},1000);}
+function _stm(){clearInterval(_ti);return Math.round((Date.now()-_qs)/1000);}
+function _ts(){const b=document.getElementById('scratchpadBox');const sh=b.style.display==='none'||!b.style.display;b.style.display=sh?'block':'none';if(sh)_esp();}
+function _esp(){const cv=document.getElementById('scratchCanvas');const r=cv.getBoundingClientRect();cv.width=r.width;cv.height=170;_sCtx=cv.getContext('2d');_sCtx.strokeStyle='#2d3436';_sCtx.lineWidth=3;_sCtx.lineCap='round';_sCtx.lineJoin='round';cv.onpointerdown=e=>{_dr=true;_sCtx.beginPath();_sCtx.moveTo(e.offsetX,e.offsetY);};cv.onpointermove=e=>{if(!_dr)return;_sCtx.lineTo(e.offsetX,e.offsetY);_sCtx.stroke();};cv.onpointerup=()=>{_dr=false;};cv.onpointerleave=()=>{_dr=false;};}
+function _cs(){if(_sCtx)_sCtx.clearRect(0,0,_sCtx.canvas.width,_sCtx.canvas.height);}
+function _rsp(){document.getElementById('scratchpadBox').style.display='none';if(_sCtx)_cs();}
+function _lq(){const q=_qq[_cq];document.getElementById('qTotal').textContent=_qq.length;document.getElementById('qNum').textContent=_cq+1;document.getElementById('qNumLabel').textContent='Q'+(_cq+1);document.getElementById('streakLive').textContent=_st;document.getElementById('pointsLive').textContent=_pts;document.getElementById('progressFill').style.width=(_cq/_qq.length*100)+'%';document.getElementById('qText').textContent=q.q;document.getElementById('qAr').textContent=q.qa||'';let bd=`<div class="topic-badge" style="${_bs(_si[q.sec]??0)}">${q.sec}</div>`;if(q.src==='exam')bd+=`<span class="source-tag exam">📍 Exam${q.tag?' — '+q.tag:''}</span>`;else if(q.src==='book')bd+=`<span class="source-tag book">📘 School Book</span>`;else bd+=`<span class="source-tag extra">➕ Extra Practice</span>`;document.getElementById('badgeRow').innerHTML=bd;document.getElementById('stepsBox').style.display='none';document.getElementById('feedbackBox').style.display='none';document.getElementById('feedbackBox').className='feedback-box';document.getElementById('btnNext').style.display='none';_rsp();const g=document.getElementById('optionsGrid');g.innerHTML='';q.o.forEach((op,i)=>{const b=document.createElement('button');b.className='option-btn';b.textContent=op;b.onclick=()=>_sa(i);g.appendChild(b);});_lt();}
+function _sh(){const q=_qq[_cq];const b=document.getElementById('stepsBox');b.innerHTML=`<div class="steps-title">📝 How to solve — خطوات الحل:</div><ol>${q.s.map(x=>`<li>${x}</li>`).join('')}</ol>${q.sa?`<div class="ar" style="margin-top:6px">🇪🇬 ${q.sa}</div>`:''}`;b.style.display='block';}
+function _sa(i){const q=_qq[_cq];const el=_stm();const bs=document.querySelectorAll('.option-btn');bs.forEach(b=>b.disabled=true);const ok=i===q.c;bs[i].classList.add(ok?'correct':'wrong');if(!ok)bs[q.c].classList.add('correct');const rec={q:q.q,qa:q.qa||'',ch:q.o[i],co:q.o[q.c],ok:ok,t:el,sec:q.sec,qo:q};let bm='';if(ok){_sc++;_pts+=10;_st++;if(_st>_ms)_ms=_st;if(_st>0&&_st%5===0){_pts+=20;bm=` 🔥🔥 ${_st} in a row! +20 bonus!`;_psk();}else _pc();}else{_st=0;_pw();}if(_mode==='r')_ra2.push(rec);else _ua.push(rec);document.getElementById('streakLive').textContent=_st;document.getElementById('pointsLive').textContent=_pts;const fb=document.getElementById('feedbackBox');fb.className='feedback-box '+(ok?'correct':'wrong');fb.innerHTML=ok?`✅ Correct! 🌟 (${el}s) +10 pts${bm}`:`❌ Correct answer: <strong>${q.o[q.c]}</strong> (${el}s)<div class="ar">الإجابة الصحيحة: ${q.o[q.c]}</div>`;fb.style.display='block';document.getElementById('btnNext').style.display='block';}
+function _nq(){_cq++;if(_cq<_qq.length)_lq();else if(_mode==='r')_srr();else _sres();}
+
+// Results
+function _sres(){_ss('resultScreen');const tot=_Q.length,wr=tot-_sc,pct=_sc/tot;const tt=_ua.reduce((s,a)=>s+(a.t||0),0),avg=_ua.length?Math.round(tt/_ua.length):0;document.getElementById('scoreNum').textContent=_sc;document.getElementById('scoreLabel').textContent='OUT OF '+tot;document.getElementById('statCorrect').textContent=_sc;document.getElementById('statWrong').textContent=wr;document.getElementById('statAvgTime').textContent=avg+'s';document.getElementById('resultName').textContent='👤 '+_n;let em='🏆',ti='Outstanding!',gm='Perfect! 🎉';if(pct<1&&pct>=0.9){em='🥇';ti='Excellent!';gm='Almost perfect! 🌟';}else if(pct>=0.7){em='😊';ti='Good Job!';gm='Great effort! 💪';}else if(pct>=0.5){em='📚';ti='Keep Practicing!';gm='راجع الشرح وحاول تاني! 🔄';}else{em='💡';ti="Don't Give Up!";gm='راجع الشرح وحاول تاني! 🌈';}document.getElementById('resultEmoji').textContent=em;document.getElementById('resultTitle').textContent=ti;document.getElementById('gradeMsg').textContent=gm;const st=Math.round(pct*5);document.getElementById('starRow').innerHTML=Array.from({length:5},(_,i)=>`<span class="star-anim" style="animation-delay:${i*0.1}s">${i<st?'⭐':'☆'}</span>`).join('');const bg=[];if(pct>=1)bg.push('🏆 Place Value Master');if(_ms>=5)bg.push('🔥 Streak Hero');if(avg<=8&&pct>=0.7)bg.push('⚡ Speed Star');if(bg.length===0)bg.push('🌟 Quiz Completed');document.getElementById('badgesRow').innerHTML=bg.map(b=>`<div class="badge-chip">${b}</div>`).join('');const bySec={};_ua.forEach(a=>{if(!bySec[a.sec])bySec[a.sec]={c:0,t:0};bySec[a.sec].t++;if(a.ok)bySec[a.sec].c++;});const str=[],wk=[];Object.keys(bySec).forEach(sec=>{const s=bySec[sec];if(s.c===s.t)str.push(sec);else wk.push({sec,acc:s.c/s.t});});wk.sort((a,b)=>a.acc-b.acc);document.getElementById('repAccuracy').textContent=Math.round(pct*100)+'%';const spd=avg<=5?'⚡ Fast':avg<=10?'👍 Good':'🐢 Steady';document.getElementById('repSpeed').textContent=spd+' ('+avg+'s avg)';document.getElementById('repStrengths').textContent=str.length?str.join(', '):'—';document.getElementById('repWeak').textContent=wk.length?wk.map(w=>w.sec).join(', '):'None! 🎉';document.getElementById('repSuggestion').textContent=wk.length===0?'👉 Excellent! You mastered Lessons 1 & 2! Ready for Lessons 3 & 4! 🎉':`👉 Review the "${wk[0].sec}" section again before moving on.`;const wa=_ua.filter(a=>!a.ok);if(wa.length>0){document.getElementById('correctionsCard').style.display='block';document.getElementById('correctionsList').innerHTML=wa.map(a=>`<div class="correction-item"><div class="corr-q">Q: ${a.q}${a.qa?'\n🇪🇬 '+a.qa:''}</div><div class="corr-your">❌ Your answer: ${a.ch} (${a.t}s)</div><div class="corr-right">✅ Correct: ${a.co}</div></div>`).join('');document.getElementById('btnRetryWrong').classList.remove('disabled');document.getElementById('btnRetryWrong').textContent=`🔁 Retry the ${wa.length} Wrong Question${wa.length>1?'s':''}`;}else{document.getElementById('correctionsCard').style.display='none';document.getElementById('btnRetryWrong').classList.add('disabled');document.getElementById('btnRetryWrong').textContent='🎉 No wrong answers!';}const msg=encodeURIComponent(`📚 Lessons 1&2: Big Numbers — Engineer Nadeim\n👤 Student: ${_n}\n🎯 Score: ${_sc}/${tot} (${Math.round(pct*100)}%)\n⭐ Points: ${_pts} | 🔥 Best Streak: ${_ms}\n⏱️ Avg: ${avg}s\n🏅 Badges: ${bg.join(', ')}\n`+(wk.length?`📌 Needs: ${wk.map(w=>w.sec).join(', ')}\n`:'')+( wa.length>0?`\n📝 Wrong:\n`+wa.map(a=>`• ${a.q.split('\n')[0].substring(0,45)} → ✅ ${a.co}`).join('\n'):`\n🌟 All correct!`));document.getElementById('waLink').href=`https://wa.me/201061782782?text=${msg}`;}
+
+function _rw(){const wq=_ua.filter(a=>!a.ok).map(a=>a.qo);if(wq.length===0)return;_mode='r';_qq=wq;_cq=0;_ra2=[];_st=0;_ss('quizScreen');_lq();}
+function _ra(){if(_lsw.length===0)return;_mode='r';_qq=_lsw;_cq=0;_ra2=[];_st=0;_ss('quizScreen');_lq();}
+function _srr(){const fx=_ra2.filter(a=>a.ok).length;const sw=_ra2.filter(a=>!a.ok);_lsw=sw.map(a=>a.qo);document.getElementById('retryName').textContent='👤 '+_n;document.getElementById('retryScoreNum').textContent=fx;document.getElementById('retryScoreLabel').textContent='OUT OF '+_ra2.length+' FIXED';if(sw.length===0){document.getElementById('retryEmoji').textContent='🎉';document.getElementById('retryMsg').textContent=`Amazing! You fixed all ${fx} question(s)! 🌟`;document.getElementById('btnRetryAgain').style.display='none';}else{document.getElementById('retryEmoji').textContent='💪';document.getElementById('retryMsg').textContent=`Fixed ${fx}/${_ra2.length}. ${sw.length} still need practice!`;document.getElementById('btnRetryAgain').style.display='block';}_ss('retryResultScreen');}
+function _rq(){_smq();}
+
+// Expose only what HTML onclick needs
+window._sl=_sl;window._lb=_lb;window._lf=_lf;window._sh=_sh;window._ts=_ts;window._cs=_cs;window._nq=_nq;window._rw=_rw;window._ra=_ra;window._rq=_rq;window._ss=_ss;
+
+// Disable right-click
+document.addEventListener('contextmenu',function(e){e.preventDefault();return false;});
+// Disable F12 / Ctrl+U / Ctrl+S / Ctrl+Shift+I / Ctrl+Shift+J
+document.addEventListener('keydown',function(e){if(e.key==='F12'||(e.ctrlKey&&['u','s','i','j','p'].includes(e.key.toLowerCase()))||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(e.key.toLowerCase()))){e.preventDefault();return false;}});
+// Disable view source
+document.addEventListener('keydown',function(e){if(e.ctrlKey&&e.key==='U'){e.preventDefault();}});
+
+})();
+</script>
+</body>
+</html>
